@@ -9,21 +9,16 @@ datasource db {
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  productNum  String   @unique
-  name        String
-  description String?
-  price       Float
-  categoryId  String
-  category    Category @relation(fields: [categoryId], references: [id])
-  topNotes    String[]
-  middleNotes String[]
-  baseNotes   String[]
-  imageUrl    String?
-}
-
-model Category {
-  id       String    @id @default(cuid())
-  name     String    @unique
-  products Product[]
+  id           Int      @id @default(autoincrement())
+  name         String
+  brand        String   @default("Our Signature")
+  description  String
+  category     String 
+  price        Decimal
+  sku          String   @unique
+  topNotes     String[]
+  middleNotes  String[]
+  baseNotes    String[]
+  imageUrl     String
+  createdAt    DateTime @default(now())
 }

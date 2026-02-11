@@ -6,10 +6,10 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Get()
-  getProducts(@Query('category') category?: string) {
-    if (category) {
-      return this.productsService.findByCategory(category);
-    }
-    return this.productsService.findAll();
+  async getProducts(
+    @Query('category') category?: string,
+    @Query('search') search?: string,
+  ) {
+    return this.productsService.findAll(category, search);
   }
 }

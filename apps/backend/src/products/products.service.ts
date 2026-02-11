@@ -1,22 +1,30 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
+import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class ProductsService {
   constructor(private prisma: PrismaService) {}
 
-  async findAll() {
-    return this.prisma.product.findMany({
-      include: { category: true },
-    });
-  }
+  async findAll(category?: string, search?: string) {
+    const where: Prisma.ProductWhereInput = {};
 
-  async findByCategory(categoryName: string) {
+    
+    if (category && category !== 'All') {
+      where.category = { equals: category, mode: 'insensitive' };
+    }
+
+    
+    if (search) {
+      where.OR = [
+        { name: { contains: search, mode: 'insensitive' } },
+        { description: { contains: search, mode: 'insensitive' } } 
+      ];
+    }
+
     return this.prisma.product.findMany({
-      where: {
-        category: { name: categoryName }
-      },
-      include: { category: true }
+      where,
+      orderBy: { id: 'asc' },
     });
   }
 }
