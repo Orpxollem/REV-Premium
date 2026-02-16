@@ -14,9 +14,9 @@ export default function CategoryFilter() {
           key={cat}
           onClick={() => setCategory(cat)}
           className={cn(
-            "px-6 py-2 text-[10px] uppercase tracking-[0.2em] font-bold transition-all border",
+            "px-6 py-2 text-xs uppercase tracking-[0.2em] font-bold transition-all border",
             category === cat 
-              ? "bg-rev-plum border-rev-plum text-white" 
+              ? "bg-rev-gold border-rev-gold text-rev-plum" 
               : "bg-white border-gray-200 text-gray-400 hover:border-rev-gold hover:text-rev-gold"
           )}
         >

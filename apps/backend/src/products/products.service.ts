@@ -25,6 +25,20 @@ export class ProductsService {
     return this.prisma.product.findMany({
       where,
       orderBy: { id: 'asc' },
+      select: {
+        id: true,
+        name: true,
+        brand: true,
+        description: true,
+        category: true,
+        price: true,
+        sku: true,
+        topNotes: true,
+        middleNotes: true,
+        baseNotes: true,
+        imageUrl: true,
+        createdAt: true,
+      },
     });
   }
 }

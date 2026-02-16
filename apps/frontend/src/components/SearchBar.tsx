@@ -14,8 +14,8 @@ export default function SearchBar() {
         type="text"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search by SKU (e.g. 01, 18)"
-        className="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-sm text-[10px] uppercase tracking-tighter focus:outline-none focus:border-rev-gold transition-colors font-light"
+        placeholder="Search ....."
+        className="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-sm text-black text-sm uppercase tracking-tighter focus:outline-none focus:border-rev-gold transition-colors font-light placeholder:text-gray-400"
       />
     </div>
   );
